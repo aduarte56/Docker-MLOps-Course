@@ -4,7 +4,7 @@ name: Build, test, scan et publication
 # si le build, les tests ou le scan echouent, rien n'est publie.
 on:
   push:
-    branches: [main]
+    branches: [main, chapitre-07]
 
 jobs:
   image:
@@ -47,7 +47,7 @@ jobs:
         run: echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
 
       - name: S'authentifier aupres de GHCR
-        uses: docker/login-action@v4
+        uses: docker/login-action@v5
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
