@@ -50,9 +50,12 @@ COPY --from=build --chown=appuser:appuser /app /app
 ENV PATH="/app/.venv/bin:$PATH" \
     HF_HOME=/home/appuser/.cache/huggingface
 
-RUN mkdir -p /home/appuser/.cache/huggingface && chown -R appuser:appuser /home/appuser/.cache/huggingface
+RUN mkdir -p /home/appuser/.cache/huggingface /app/models && chown -R appuser:appuser /home/appuser/.cache/huggingface /app/models
 
 USER appuser
+
+ENV FASTEMBED_CACHE_PATH=/app/models
+RUN python -c "from fastembed import TextEmbedding; TextEmbedding('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')"
 
 EXPOSE 8000
 
