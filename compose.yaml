@@ -19,6 +19,7 @@ services:
       - "${API_PORT:-8000}:8000"
     environment:
       QDRANT_URL: ${QDRANT_URL:-http://qdrant:6333}
+      HF_HOME: /tmp/hf-cache
     volumes:
       - hf-cache:/home/appuser/.cache/huggingface
     depends_on:

@@ -50,6 +50,8 @@ COPY --from=build --chown=appuser:appuser /app /app
 ENV PATH="/app/.venv/bin:$PATH" \
     HF_HOME=/home/appuser/.cache/huggingface
 
+RUN mkdir -p /home/appuser/.cache/huggingface && chown -R appuser:appuser /home/appuser/.cache/huggingface
+
 USER appuser
 
 EXPOSE 8000

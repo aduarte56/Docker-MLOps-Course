@@ -1,6 +1,6 @@
 services:
   api:
-    image: ghcr.io/<your-username>/sillage-api:1.0.0
+    image: ghcr.io/aduarte56/sillage-api:1.0.0
     ports:
       - "8000:8000"
     environment:
